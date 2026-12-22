@@ -31,7 +31,9 @@
 - BTC·XRP는 같이 움직이는 편이므로 같은 방향 동시 보유 시 각 0.5%.
 - 검증에 반영한 비용: 편도 수수료 0.05% + 슬리피지 0.02%, 실제 펀딩비. 본인 계정 수수료율은 확인 필요.
 - 최소 주문금액(기억에 의한 값, 주문창에서 확인할 것): BTCUSDT 100 USDT, XRPUSDT 5 USDT.
-  BTC 손절폭이 4%이고 위험 1%라면 BTC는 자본 약 400 USDT 이상이어야 한다.
+- 기준 자본 500 USDT: 처음 30회 위험 0.5%(2.5 USDT), 이후 1%(5 USDT). 중단선 -15% = 425 USDT.
+  수량은 최소 단위(BTC 0.001, XRP 0.1, 기억에 의한 값)로 내림. 최소 주문금액에 못 미치면 건너뛴다(위험을 늘리지 않는다).
+  이 규칙이면 BTC 신호 대부분은 주문할 수 없어 사실상 XRP 위주가 된다.
 - 중단 규칙: 계좌 -15%에서 신규 진입 중단 후 재검토.
 
 ## 4. 과거 시뮬레이션 (BTC+XRP, 1% 위험)
@@ -68,5 +70,5 @@
 
 ## 재현
     python3 dl.py && python3 study.py IS && python3 bt.py && python3 oos.py
-    python3 signal_check.py --equity 300
+    python3 signal_check.py --equity 500
 데이터: data.binance.vision (USDT-M 선물 1h 캔들, 펀딩비, metrics). 매물대는 1h/4h봉 (고+저+종)/3 기반 근사치.
